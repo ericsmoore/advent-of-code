@@ -1,14 +1,13 @@
 import Data.List
-import Data.Ord
 
-sortOccurs :: [Int] -> [[Int]]
-sortOccurs = sortOn length . group . sort
+sortOccurs :: [Int] -> [Int]
+sortOccurs = map head . sortOn length . group . sort
 
 partOne :: [Int] -> Int
-partOne = product . map head . take 3 . reverse . sortOccurs
+partOne = product . take 3 . reverse . sortOccurs
 
 partTwo :: [Int] -> Int
-partTwo = product . map head . take 3 . sortOccurs
+partTwo = product . take 3 . sortOccurs
 
 main :: IO ()
 main = do
